@@ -141,12 +141,6 @@ Build a small page that:
 ---
 
 ## Task 5 — Stripe Checkout (Written Answer)
-
-Add a section titled:
-
-```
-## Stripe Answer
-```
 To implement Stripe Checkout for an application fee, I would insert a payment_requests row as soon as the user initiates payment, storing the application_id, amount, and status=pending. Then I would call stripe.checkout.sessions.create() with the amount, customer email, success/cancel URLs, and include payment_request_id in the session’s metadata. I would store the returned session.id and payment_intent in the payment_requests row for later verification. Stripe webhooks handle all state changes: on checkout.session.completed, I verify the signature, fetch the session, and update the corresponding payment_requests row to paid. I would then update the related application (e.g., mark application_fee_paid=true). If Stripe reports a failure or expiration event, I update the record to failed or expired. This ensures all state is authoritative and consistent.
 
 ---
